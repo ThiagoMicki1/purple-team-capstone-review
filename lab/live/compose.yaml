@@ -1,0 +1,47 @@
+services:
+  proxy:
+    build:
+      context: .
+      dockerfile: Proxy.Dockerfile
+    platform: linux/amd64
+    environment:
+      PURPLE_ORIGIN_PORT: ${PURPLE_ORIGIN_PORT:?set the approved app container port}
+    ports:
+      - "127.0.0.1:${PURPLE_INGRESS_PORT:-8090}:8080"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./policy.js:/etc/nginx/policy.js:ro
+      - type: bind
+        source: ${PURPLE_LIVE_STATE_DIR:?set the absolute approved state directory}
+        target: /control
+        read_only: true
+    networks: [ingress, origin, scoring]
+    restart: unless-stopped
+  detector:
+    image: ${PURPLE_TEAM_LIVE_IMAGE:?set the image built from the reviewed kit revision}
+    platform: linux/amd64
+    pull_policy: never
+    entrypoint: ["python", "-B", "/app/lab/protection/ids.py", "serve-live"]
+    environment:
+      PURPLE_TEAM_APP_ID: ${PURPLE_APP_ID:?set the approved app ID}
+      PURPLE_TEAM_ENVIRONMENT: live
+      PURPLE_TEAM_HTTP_MODEL: shared
+    networks: [scoring]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:9000/ready', timeout=1).close()"]
+      interval: 2s
+      timeout: 2s
+      retries: 10
+      start_period: 5s
+    volumes:
+      - incidents:/state
+    restart: unless-stopped
+networks:
+  ingress: {}
+  origin:
+    external: true
+    name: ${PURPLE_ORIGIN_NETWORK:?set the approved internal origin network}
+  scoring:
+    internal: true
+volumes:
+  incidents: {}

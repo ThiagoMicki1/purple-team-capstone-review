@@ -1,0 +1,36 @@
+name: Trusted release evidence
+# purple-team-secure-release: v1
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Install pinned source scanners
+        run: python3 -m pip install --disable-pip-version-check semgrep==1.173.0 detect-secrets==1.5.0
+      - name: Install checksum-verified Syft and Grype
+        run: python3 -B ci/secure_release.py install-tools --bin-dir "$RUNNER_TEMP/secure-tools"
+      - name: Build once, test, generate CycloneDX, and scan the OCI artifact
+        env:
+          SYFT_BIN: ${{ runner.temp }}/secure-tools/syft
+          GRYPE_BIN: ${{ runner.temp }}/secure-tools/grype
+        run: python3 -B ci/secure_release.py run --revision "$GITHUB_SHA" --output "$RUNNER_TEMP/secure-release"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: secure-release-${{ github.sha }}
+          path: ${{ runner.temp }}/secure-release/
+          if-no-files-found: error
+          retention-days: 30

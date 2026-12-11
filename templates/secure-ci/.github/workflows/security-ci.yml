@@ -1,0 +1,118 @@
+name: Security CI
+# purple-team-secure-ci: v1
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Run the existing isolated fixture test
+        env:
+          PULL_REQUEST_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: python3 ci/security_ci.py unit --output "$RUNNER_TEMP/unit.json"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: security-ci-unit-${{ github.sha }}
+          path: ${{ runner.temp }}/unit.json
+          if-no-files-found: error
+          retention-days: 14
+
+  semgrep:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Install pinned Semgrep
+        run: python3 -m pip install --disable-pip-version-check semgrep==1.173.0
+      - name: Scan with reviewed local rules
+        env:
+          PULL_REQUEST_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: python3 ci/security_ci.py semgrep --output "$RUNNER_TEMP/semgrep.json"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: security-ci-semgrep-${{ github.sha }}
+          path: ${{ runner.temp }}/semgrep.json
+          if-no-files-found: error
+          retention-days: 14
+
+  secrets:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Install pinned detect-secrets
+        run: python3 -m pip install --disable-pip-version-check detect-secrets==1.5.0
+      - name: Scan and write a redacted report
+        env:
+          PULL_REQUEST_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: python3 ci/security_ci.py secrets --output "$RUNNER_TEMP/secrets.json"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: security-ci-secrets-${{ github.sha }}
+          path: ${{ runner.temp }}/secrets.json
+          if-no-files-found: error
+          retention-days: 14
+
+  compose:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Validate isolated Compose configuration
+        env:
+          PULL_REQUEST_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: python3 ci/security_ci.py compose --output "$RUNNER_TEMP/compose.json"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: security-ci-compose-${{ github.sha }}
+          path: ${{ runner.temp }}/compose.json
+          if-no-files-found: error
+          retention-days: 14
+
+  required:
+    name: required
+    needs: [unit, semgrep, secrets, compose]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    permissions: {}
+    env:
+      UNIT_RESULT: ${{ needs.unit.result }}
+      SEMGREP_RESULT: ${{ needs.semgrep.result }}
+      SECRETS_RESULT: ${{ needs.secrets.result }}
+      COMPOSE_RESULT: ${{ needs.compose.result }}
+    steps:
+      - name: Reject missing, skipped, canceled, or failed required checks
+        run: |
+          test "$UNIT_RESULT" = success
+          test "$SEMGREP_RESULT" = success
+          test "$SECRETS_RESULT" = success
+          test "$COMPOSE_RESULT" = success

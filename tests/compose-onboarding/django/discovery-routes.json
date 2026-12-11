@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "method": "POST",
+      "route": "/lookup",
+      "fields": [
+        {"field": "q", "input_type": "form", "value_type": "string"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+name: capstone-ddos-flow-lab
+services:
+  monitor:
+    image: ${PURPLE_TEAM_FLOW_IMAGE:?set the image built from Dockerfile.flow}
+    platform: linux/amd64
+    environment:
+      PURPLE_TEAM_APP_ID: capstone-ddos-recorder
+      PURPLE_TEAM_ENVIRONMENT: isolated-ddos-lab
+      PURPLE_TEAM_DDOS_BUNDLE: /ddos
+      PURPLE_TEAM_DDOS_HMAC_SECRET: ${PURPLE_TEAM_DDOS_HMAC_SECRET:?set a fresh per-run signing secret}
+    volumes:
+      - ids-state:/state
+      - "${PURPLE_TEAM_DDOS_BUNDLE_DIR:-../../catalog/models/flow/synthetic-ddos}:/ddos:ro"
+    ports:
+      - "127.0.0.1:9001:9000"
+    networks: [loopback, internal]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:9000/ready', timeout=1).close()"]
+      interval: 2s
+      timeout: 2s
+      retries: 10
+    restart: "no"
+  proxy:
+    image: docker.io/library/python@sha256:05a994d2344eb364cc186910f4fc8786a38215f39f00d0acc25bff33a08f4177
+    platform: linux/amd64
+    command: ["python", "-B", "/lab/proxy.py"]
+    environment:
+      PURPLE_TEAM_DDOS_GATE_STATE: /gate/active.json
+      PURPLE_TEAM_DDOS_LATEST_PATH: /state/ddos-latest-decision.json
+      PURPLE_TEAM_DDOS_BUNDLE: /ddos
+      PURPLE_TEAM_DDOS_APPROVAL_ID: ${PURPLE_TEAM_DDOS_APPROVAL_ID:-}
+    depends_on:
+      monitor:
+        condition: service_healthy
+      recorder:
+        condition: service_started
+    volumes:
+      - ./proxy.py:/lab/proxy.py:ro
+      - ./gate_operator.py:/lab/gate_operator.py:ro
+      - "${PURPLE_TEAM_DDOS_BUNDLE_DIR:-../../catalog/models/flow/synthetic-ddos}:/ddos:ro"
+      - ../../catalog/catalog.json:/catalog/catalog.json:ro
+      - ids-state:/state:ro
+      - gate-state:/gate
+    ports:
+      - "127.0.0.1:8083:8000"
+    networks: [loopback, internal]
+    restart: "no"
+  recorder:
+    image: docker.io/library/python@sha256:05a994d2344eb364cc186910f4fc8786a38215f39f00d0acc25bff33a08f4177
+    platform: linux/amd64
+    command: ["python", "-B", "/lab/recorder.py"]
+    volumes:
+      - ./recorder.py:/lab/recorder.py:ro
+    networks: [internal]
+    restart: "no"
+volumes:
+  ids-state:
+  gate-state:
+networks:
+  # Docker needs a host-facing bridge for the two loopback-published ports.
+  loopback: {}
+  internal:
+    internal: true

@@ -1,0 +1,257 @@
+{
+  "artifact_count": 9,
+  "bundle_variant_count": 4,
+  "bundles": {
+    "cmdi-path.separate": {
+      "artifact_paths": {
+        "os_command_injection.joblib": "models/cmdi-path/separate/os_command_injection.joblib",
+        "path_traversal.joblib": "models/cmdi-path/separate/path_traversal.joblib",
+        "tfidf.joblib": "models/cmdi-path/separate/tfidf.joblib"
+      },
+      "bounds_utf8_bytes": {
+        "body": 8192,
+        "method": 32,
+        "target": 2048
+      },
+      "categories": [
+        "os_command_injection",
+        "path_traversal"
+      ],
+      "compatible_profiles": [
+        "isolated acceptance fixture",
+        "approved live GET query field"
+      ],
+      "contract_path": "models/cmdi-path/separate/contract.json",
+      "contract_sha256": "991541ab089a6551c058be6e59e941644a8a67f746963d98bac5bdeca08ca47d",
+      "evidence": {
+        "positive_live_app_metrics": "unmeasured",
+        "public_test": "passed saved frozen-model checks"
+      },
+      "evidence_limits": [
+        "Path traversal is not LFI.",
+        "Live blocking requires an independently verified pilot for the app and route.",
+        "Gate demo uses disposable trusted decisions only."
+      ],
+      "feature_fields": [
+        "method",
+        "target",
+        "body"
+      ],
+      "files": {
+        "os_command_injection.joblib": "57a57f505adbebf194c657efd5335699ff1897dab97f17792eca664bd2e17828",
+        "path_traversal.joblib": "e484ba546580af53187b025f92218fff138294a9cac61acb30b39fce7c7c9945",
+        "tfidf.joblib": "3d5d0223845fc07b0529c44938d4870c7456cbe7437ee17c087216d9f6672e65"
+      },
+      "kind": "http_extension",
+      "model_version": "cmdi-lfi-v2-b85d4c2e277d6ec3",
+      "operating_modes": [
+        "monitor_only",
+        "separately_approved_disposable_gate_demo",
+        "separately_approved_live_gate"
+      ],
+      "organization": "separate",
+      "preprocessor": "tfidf.joblib",
+      "preprocessor_sha256": "3d5d0223845fc07b0529c44938d4870c7456cbe7437ee17c087216d9f6672e65",
+      "runtime_files": {
+        "scripts/offline_cmdi_lfi_detector.py": "8964a550276fa57a16d95b2f901fa7c406d9668b7bd5153413040a7d7ca586c2"
+      },
+      "selectable": true,
+      "thresholds": {
+        "os_command_injection": 0.09768416422695433,
+        "path_traversal": 0.2867923014352786
+      }
+    },
+    "flow.ddos-attempt-02": {
+      "artifact_paths": {
+        "model.joblib": "models/flow/synthetic-ddos/model.joblib"
+      },
+      "categories": [
+        "ddos"
+      ],
+      "compatible_profiles": [
+        "trusted signed flow summaries in the isolated lab",
+        "trusted live flow summaries for one approved app route",
+        "bundled Linux collector for a dedicated IPv4 ingress"
+      ],
+      "config_path": "models/flow/synthetic-ddos/config.json",
+      "config_sha256": "42e03292f8401e11983b1f3a8df16f4638e76780dd371b29e30789e733722c5f",
+      "evidence": {
+        "acceptance": "passed controlled synthetic attempt-02 lab gates",
+        "public_flow_data": "none acquired"
+      },
+      "evidence_limits": [
+        "The bundled collector measures an IPv4 endpoint. The pilot must verify its relevance to the approved HTTP route.",
+        "No production or public-flow performance claim.",
+        "Live rate limiting requires an independently verified pilot and separate owner approval."
+      ],
+      "feature_fields": [
+        "packets_per_second",
+        "bytes_per_second",
+        "flows_per_window",
+        "distinct_source_count_bucket",
+        "syn_fraction",
+        "udp_fraction",
+        "icmp_fraction",
+        "mean_flow_duration_ms",
+        "bytes_per_packet"
+      ],
+      "files": {
+        "model.joblib": "d94492337b3247cfb8ebdee9ba32a6ffbf0e12ffdcd3cbf8aeaaecd27a1372cb"
+      },
+      "kind": "flow",
+      "model_sha256": "d94492337b3247cfb8ebdee9ba32a6ffbf0e12ffdcd3cbf8aeaaecd27a1372cb",
+      "model_version": "pt-ddos-flow-logreg-synthetic-v1",
+      "operating_modes": [
+        "monitor_only",
+        "separately_approved_disposable_gate_demo",
+        "separately_approved_live_rate_limit"
+      ],
+      "preprocessor": "StandardScaler in model pipeline",
+      "runtime_files": {
+        "lab/ddos_flow/gate_operator.py": "0e93224834c576d9d71f82ce8953689da92477baa8fa1675ffa4a77a5c8aab63",
+        "lab/ddos_flow/proxy.py": "577e4fe0e80a9db55c85acc3d6d46b3384792d71559debc9805163786b30c111",
+        "lab/protection/ddos_flow.py": "fca86e4a7c48684d542e4021c310e870a95ede0d4278a04e40f4d81402017cd4",
+        "lab/protection/live_flow.py": "e5782fe447ea560f5da4c2c2389ec8aa6b534d1fe06ef5d3f8dc9c391567bfdd",
+        "lab/protection/flow_collector.py": "68c6ac41e29d3cb66725110bb79c7c5a7244f3186d12fc4436b30909c36a694f",
+        "lab/protection/ids.py": "f3da48feedad23adb40d571384fe121dae77297848fecb4a69d438eb7b106fa8",
+        "lab/protection/runtime.py": "cf2bde5506b8488e57da40d70e7251ced19b8b7403fc8b3a831df5dc4f92572d"
+      },
+      "selectable": true,
+      "thresholds": {
+        "ddos": 0.95946843334675
+      }
+    },
+    "http.separate": {
+      "artifact_paths": {
+        "sqli.joblib": "models/http/separate/sqli.joblib",
+        "tfidf.joblib": "models/http/separate/tfidf.joblib",
+        "xss.joblib": "models/http/separate/xss.joblib"
+      },
+      "bounds_utf8_bytes": {
+        "body": 8192,
+        "method": 32,
+        "target": 2048
+      },
+      "categories": [
+        "sqli",
+        "xss"
+      ],
+      "compatible_profiles": [
+        "owner-approved signed HTTP input profiles"
+      ],
+      "contract_path": "models/http/separate/contract.json",
+      "contract_sha256": "683566fed3eb776cc115434bef4f0f398fe6b6feaf483dfb41f54f92ff48feca",
+      "evidence": {
+        "benign_reference_controls": 120,
+        "positive_live_app_metrics": "unmeasured",
+        "public_test_macro_f1": 0.9916,
+        "reference_false_alerts": 0
+      },
+      "evidence_limits": [
+        "Reference app results do not estimate positive app precision or recall.",
+        "Alerts are monitoring signals."
+      ],
+      "feature_fields": [
+        "method",
+        "target",
+        "body"
+      ],
+      "files": {
+        "sqli.joblib": "d2d50cc13c962c4fffb3a6e1b65f099358aaab9276598944bc6a2017b6582738",
+        "tfidf.joblib": "bd9ec5824b779b263e4b6ac17891ef64e9b43a86063abc1c04a8fffe145180cd",
+        "xss.joblib": "ed2894eaa1328321387a4521ff144d223e3719e69c75b3f191cada884fb00271"
+      },
+      "kind": "http",
+      "model_version": "v1-82fd638cc005d288",
+      "operating_modes": [
+        "monitor_only"
+      ],
+      "organization": "separate",
+      "preprocessor": "tfidf.joblib",
+      "preprocessor_sha256": "bd9ec5824b779b263e4b6ac17891ef64e9b43a86063abc1c04a8fffe145180cd",
+      "runtime_files": {
+        "lab/protection/ids.py": "f3da48feedad23adb40d571384fe121dae77297848fecb4a69d438eb7b106fa8",
+        "lab/protection/input_profiles.py": "63b614369ddd8d2e3e833bd1be03846e5e62001f68552958dfc5c0f70c59f93d",
+        "lab/protection/runtime.py": "cf2bde5506b8488e57da40d70e7251ced19b8b7403fc8b3a831df5dc4f92572d",
+        "scripts/offline_detector.py": "d368ee8d1d32172d97828baab32deb5b937bf28b5f7c07d60bd2a53961a5f750"
+      },
+      "selectable": true,
+      "thresholds": {
+        "sqli": 0.17758703549679752,
+        "xss": 0.27485847921433154
+      }
+    },
+    "http.shared": {
+      "artifact_paths": {
+        "shared.joblib": "models/http/shared/shared.joblib",
+        "tfidf.joblib": "models/http/shared/tfidf.joblib"
+      },
+      "bounds_utf8_bytes": {
+        "body": 8192,
+        "method": 32,
+        "target": 2048
+      },
+      "categories": [
+        "sqli",
+        "xss"
+      ],
+      "compatible_profiles": [
+        "owner-approved signed HTTP input profiles"
+      ],
+      "contract_path": "models/http/shared/contract.json",
+      "contract_sha256": "a739015d32e2e500f523de4e9118e6c6527fc459d1445a7e47222d34c9117246",
+      "evidence": {
+        "benign_reference_controls": 120,
+        "positive_live_app_metrics": "unmeasured",
+        "public_test_macro_f1": 0.9949,
+        "reference_false_alerts": 0
+      },
+      "evidence_limits": [
+        "Reference app results do not estimate positive app precision or recall.",
+        "Alerts are monitoring signals."
+      ],
+      "feature_fields": [
+        "method",
+        "target",
+        "body"
+      ],
+      "files": {
+        "shared.joblib": "05a49b0bf0c70fa289b976010aa61b1c9ddf0902eb485c852f37dd229f5c2828",
+        "tfidf.joblib": "bd9ec5824b779b263e4b6ac17891ef64e9b43a86063abc1c04a8fffe145180cd"
+      },
+      "kind": "http",
+      "model_version": "v1-17914f353edfc958",
+      "operating_modes": [
+        "monitor_only"
+      ],
+      "organization": "shared",
+      "preprocessor": "tfidf.joblib",
+      "preprocessor_sha256": "bd9ec5824b779b263e4b6ac17891ef64e9b43a86063abc1c04a8fffe145180cd",
+      "runtime_files": {
+        "lab/protection/ids.py": "f3da48feedad23adb40d571384fe121dae77297848fecb4a69d438eb7b106fa8",
+        "lab/protection/input_profiles.py": "63b614369ddd8d2e3e833bd1be03846e5e62001f68552958dfc5c0f70c59f93d",
+        "lab/protection/runtime.py": "cf2bde5506b8488e57da40d70e7251ced19b8b7403fc8b3a831df5dc4f92572d",
+        "scripts/offline_detector.py": "d368ee8d1d32172d97828baab32deb5b937bf28b5f7c07d60bd2a53961a5f750"
+      },
+      "selectable": true,
+      "thresholds": {
+        "sqli": 0.20708153611682614,
+        "xss": 0.23780463217514838
+      }
+    }
+  },
+  "categories": [
+    "sqli",
+    "xss",
+    "os_command_injection",
+    "path_traversal",
+    "ddos"
+  ],
+  "category_count": 5,
+  "excluded": {
+    "login_abuse": "failed saved acceptance gate",
+    "port_scan": "failed saved acceptance gate",
+    "superviz26_router": "failed false-alert gate and redistribution basis not established"
+  },
+  "schema_version": "purpleteam-catalog/v1"
+}

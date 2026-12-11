@@ -1,0 +1,25 @@
+name: Reference lab
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: reference-lab
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Run Compose checks
+        run: docker compose -f lab/compose.yaml -f lab/compose.checks.yaml run --rm -T checks
+      - name: Stop the isolated lab
+        if: always()
+        run: docker compose -f lab/compose.yaml -f lab/compose.checks.yaml down

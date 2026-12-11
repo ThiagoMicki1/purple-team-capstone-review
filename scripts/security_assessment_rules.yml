@@ -1,0 +1,35 @@
+rules:
+  - id: purple.python.dynamic-evaluation
+    languages: [python]
+    severity: ERROR
+    message: Dynamic evaluation can execute data as code.
+    pattern-either:
+      - pattern: eval($VALUE)
+      - pattern: exec($VALUE)
+    metadata:
+      category: security
+      remediation: Replace dynamic evaluation with fixed parsing or explicit operations.
+  - id: purple.python.shell-execution
+    languages: [python]
+    severity: ERROR
+    message: Shell execution can turn input into an operating-system command.
+    pattern: subprocess.$FUNCTION(..., shell=True, ...)
+    metadata:
+      category: security
+      remediation: Use a fixed executable and an argument list with shell execution disabled.
+  - id: purple.python.sql-concatenation
+    languages: [python]
+    severity: ERROR
+    message: SQL text is concatenated at the execute call.
+    pattern: $CURSOR.execute($QUERY + $VALUE)
+    metadata:
+      category: security
+      remediation: Use parameterized SQL and pass values separately.
+  - id: purple.javascript.dynamic-evaluation
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: Dynamic evaluation can execute data as code.
+    pattern: eval($VALUE)
+    metadata:
+      category: security
+      remediation: Replace dynamic evaluation with fixed parsing or explicit operations.

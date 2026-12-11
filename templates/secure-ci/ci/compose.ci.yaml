@@ -1,0 +1,3 @@
+services:
+  defensive:
+    network_mode: none

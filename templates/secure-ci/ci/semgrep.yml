@@ -1,0 +1,19 @@
+rules:
+  - id: untrusted-input-to-eval
+    languages: [javascript, typescript]
+    message: Untrusted input must not be evaluated as code.
+    severity: ERROR
+    patterns:
+      - pattern-either:
+          - pattern: eval($INPUT)
+          - pattern: new Function(..., $INPUT, ...)
+  - id: shell-command-construction
+    languages: [javascript, typescript]
+    message: Do not pass request-derived values to a shell command.
+    severity: ERROR
+    patterns:
+      - pattern-either:
+          - pattern: exec($COMMAND, ...)
+          - pattern: execSync($COMMAND, ...)
+          - pattern: $CHILD_PROCESS.exec($COMMAND, ...)
+          - pattern: $CHILD_PROCESS.execSync($COMMAND, ...)

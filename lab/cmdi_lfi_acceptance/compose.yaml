@@ -1,0 +1,64 @@
+services:
+  proxy:
+    image: docker.io/library/nginx@sha256:0dcc88822d45581e65ae329f8be769762bf628d3b2bb7d2a077d4aa5c98b30e3
+    platform: linux/amd64
+    depends_on:
+      gate:
+        condition: service_started
+      recorder:
+        condition: service_started
+    ports:
+      - "127.0.0.1:8081:80"
+    volumes:
+      - type: bind
+        source: ./nginx.conf
+        target: /etc/nginx/conf.d/default.conf
+        read_only: true
+    networks: [control]
+
+  gate:
+    image: docker.io/library/python@sha256:05a994d2344eb364cc186910f4fc8786a38215f39f00d0acc25bff33a08f4177
+    platform: linux/amd64
+    entrypoint: ["python", "-B", "/lab/gate_adapter.py"]
+    environment:
+      CMDI_LFI_CONTROL_DIR: /control
+      CMDI_LFI_CMDI_MODE: ${CMDI_LFI_CMDI_MODE:-monitor}
+      CMDI_LFI_PATH_MODE: ${CMDI_LFI_PATH_MODE:-monitor}
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    read_only: true
+    depends_on:
+      recorder:
+        condition: service_started
+    volumes:
+      - type: bind
+        source: ./gate_adapter.py
+        target: /lab/gate_adapter.py
+        read_only: true
+      - type: bind
+        source: ./trust.py
+        target: /lab/trust.py
+        read_only: true
+      - type: bind
+        source: ${CMDI_LFI_CONTROL_DIR:?set the extension-local control directory}
+        target: /control
+        read_only: true
+    networks: [control]
+
+  recorder:
+    image: docker.io/library/python@sha256:05a994d2344eb364cc186910f4fc8786a38215f39f00d0acc25bff33a08f4177
+    platform: linux/amd64
+    entrypoint: ["python", "-B", "/lab/recorder.py"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    read_only: true
+    volumes:
+      - type: bind
+        source: ./recorder.py
+        target: /lab/recorder.py
+        read_only: true
+    networks: [control]
+
+networks:
+  control:
+    internal: true

@@ -1,0 +1,164 @@
+{
+  "app_profile": "express-compose",
+  "blocking_grype_severities": [
+    "Critical",
+    "High",
+    "Unknown"
+  ],
+  "build_context": ".",
+  "compose_files": [
+    "compose.yaml",
+    "ci/compose.ci.yaml"
+  ],
+  "dockerfile": "Dockerfile",
+  "max_grype_db_age_hours": 168,
+  "policy_version": "secure-ci/v1",
+  "promotion": {
+    "approval_binds": [
+      "repository_id",
+      "source_revision",
+      "release_digest",
+      "image.manifest_digest"
+    ],
+    "approval_required": true,
+    "published_ports": false,
+    "rollback": "clean Compose teardown when no prior approved image exists",
+    "staging_network_internal": true
+  },
+  "release_branch": "main",
+  "release_tools": {
+    "linux-amd64": {
+      "grype": {
+        "filename": "grype_0.121.3_linux_amd64.tar.gz",
+        "sha256": "e9da18cc1429e786722e32161288103600efffd8e483c90761f90485bd1bec85",
+        "url": "https://github.com/anchore/grype/releases/download/v0.121.3/grype_0.121.3_linux_amd64.tar.gz"
+      },
+      "syft": {
+        "filename": "syft_1.57.2_linux_amd64.tar.gz",
+        "sha256": "ad92bd3ec1b94a3df01d4d0aec199afa9c42b72e86da436ff5f837914d32706b",
+        "url": "https://github.com/anchore/syft/releases/download/v1.57.2/syft_1.57.2_linux_amd64.tar.gz"
+      }
+    },
+    "linux-arm64": {
+      "grype": {
+        "filename": "grype_0.121.3_linux_arm64.tar.gz",
+        "sha256": "b7815598d48da78bfd16f5b98ef28e1bb09c03d34fc8c3e350f99b6ccb3c7cba",
+        "url": "https://github.com/anchore/grype/releases/download/v0.121.3/grype_0.121.3_linux_arm64.tar.gz"
+      },
+      "syft": {
+        "filename": "syft_1.57.2_linux_arm64.tar.gz",
+        "sha256": "8efe605309c98798e1ee0cffdcf8c05ca26819b4cd44c0b03650f1e963e9bdb6",
+        "url": "https://github.com/anchore/syft/releases/download/v1.57.2/syft_1.57.2_linux_arm64.tar.gz"
+      }
+    },
+    "windows-amd64": {
+      "grype": {
+        "filename": "grype_0.121.3_windows_amd64.zip",
+        "sha256": "3007a5afea25c60030a49d6c24d4e5abb6c94c0dbeed7ea303eb26df8e900c18",
+        "url": "https://github.com/anchore/grype/releases/download/v0.121.3/grype_0.121.3_windows_amd64.zip"
+      },
+      "syft": {
+        "filename": "syft_1.57.2_windows_amd64.zip",
+        "sha256": "0a10e03ffd124c304fd7e7491262dba2e5f68eb12378b106d7525146675b2e3a",
+        "url": "https://github.com/anchore/syft/releases/download/v1.57.2/syft_1.57.2_windows_amd64.zip"
+      }
+    }
+  },
+  "repository_id": "ThiagoMicki1/PurpleTeamWeb-Public",
+  "reviewed_fixture_files": [
+    {
+      "path": "reference-lab/lab/checks/approved-revisions.json",
+      "sha256": "c913fda3fbe95479cb57002a51e557181773d0265e823c9d336f9da72683c618"
+    },
+    {
+      "path": "reference-lab/lab/checks/checks.py",
+      "sha256": "50d9bad7e375c33a0ae1faea93872d06f77d20efa61b1c3c71fbe5ac2417575f"
+    },
+    {
+      "path": "reference-lab/lab/protection/demo.py",
+      "sha256": "01cd45ebd1062fb4532a2f2a38f077339d62190e50ae481d9974f2ea2916a36b"
+    },
+    {
+      "path": "reference-lab/models/manifest.json",
+      "sha256": "4dccb2db1743236d66ca7e191840c63bf04ad69fe87a1301a1f64443607bc137"
+    },
+    {
+      "path": "reference-lab/models/separate/contract.json",
+      "sha256": "683566fed3eb776cc115434bef4f0f398fe6b6feaf483dfb41f54f92ff48feca"
+    },
+    {
+      "path": "reference-lab/models/shared/contract.json",
+      "sha256": "a739015d32e2e500f523de4e9118e6c6527fc459d1445a7e47222d34c9117246"
+    },
+    {
+      "path": "catalog/catalog.json",
+      "sha256": "337a6759d5fcc78020c44bf25aa715571bee2ec17061f614c749ff0da0f8fb9f"
+    },
+    {
+      "path": "catalog/models/cmdi-path/separate/contract.json",
+      "sha256": "991541ab089a6551c058be6e59e941644a8a67f746963d98bac5bdeca08ca47d"
+    },
+    {
+      "path": "catalog/models/http/separate/contract.json",
+      "sha256": "683566fed3eb776cc115434bef4f0f398fe6b6feaf483dfb41f54f92ff48feca"
+    },
+    {
+      "path": "catalog/models/http/shared/contract.json",
+      "sha256": "a739015d32e2e500f523de4e9118e6c6527fc459d1445a7e47222d34c9117246"
+    },
+    {
+      "path": "lab/cmdi_lfi_acceptance/trust.py",
+      "sha256": "a57f6bcf0439d4d16cece253a4ae3004e5e10d1946fd1595ec76250809378c57"
+    },
+    {
+      "path": "lab/ddos_flow/gate_operator.py",
+      "sha256": "0e93224834c576d9d71f82ce8953689da92477baa8fa1675ffa4a77a5c8aab63"
+    },
+    {
+      "path": "lab/protection/ids.py",
+      "sha256": "f3da48feedad23adb40d571384fe121dae77297848fecb4a69d438eb7b106fa8"
+    },
+    {
+      "path": "lab/protection/offline_profile_fixture.py",
+      "sha256": "4e8ce57a965dd207dd9f3e204498ffd388b6ab61716fdf0604a52c1d83789b87"
+    },
+    {
+      "path": "scripts/onboard_compose.py",
+      "sha256": "3dd636191cbc40c55005cf05163fef3aef3afeed7cc20a94352b07d2a33a2a71"
+    },
+    {
+      "path": "scripts/secure_ci_onboard.py",
+      "sha256": "8c9ef698af1f9e8b80166bab606371fa9ac510c033814e1c588f601ef91a156d"
+    },
+    {
+      "path": "tests/compose-onboarding/django/app.py",
+      "sha256": "cc97fc64f8568ff55e0179cd6fe2a6303bfc3e552ad371164daa721ed8fa2109"
+    },
+    {
+      "path": "tests/compose-onboarding/django/compose.yaml",
+      "sha256": "05785443de586e413b97e9e7dfd266788f57fb937b2d92254a6fb27ceb5a6393"
+    },
+    {
+      "path": "tests/test_cmdi_lfi_gate_trust.py",
+      "sha256": "858589afac150a43f8fdec5a3567b7961b07b3efd3209604ae6868b3e144e3d4"
+    },
+    {
+      "path": "tests/test_signed_app_events.py",
+      "sha256": "bf342e9c9e509199bf990f79b97111958186ae597e0e2d649f5b2f21cfdf92d2"
+    },
+    {
+      "path": "tests/test_secure_ci_policy.py",
+      "sha256": "2065c4603fa5987c4fa1241191e72b98dd8762870d5a59a9561d4318a5bcfc89"
+    }
+  ],
+  "schema_version": "secure-ci-policy/v1",
+  "semgrep_config": "ci/semgrep.yml",
+  "test_file": "health.test.mjs",
+  "test_service": "defensive",
+  "tool_versions": {
+    "detect-secrets": "1.5.0",
+    "grype": "0.121.3",
+    "semgrep": "1.173.0",
+    "syft": "1.57.2"
+  }
+}

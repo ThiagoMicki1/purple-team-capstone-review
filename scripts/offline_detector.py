@@ -46,7 +46,7 @@ class Detector:
         for name in expected:
             if sha256(bundle / name) != files[name]:
                 raise ValueError(f"Detector artifact digest mismatch: {name}")
-        # The manifest is trusted configuration. Joblib can execute code during deserialization.
+        # Loading a joblib file can run code. Use a manifest from a trusted source.
         self.objects = {name: joblib.load(bundle / name) for name in expected}
 
     def probabilities(self, texts):

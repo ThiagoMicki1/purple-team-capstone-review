@@ -1,0 +1,29 @@
+services:
+  web:
+    image: purple-onboarding-django:local
+    expose: ["8000"]
+    labels:
+      com.purple-team.http.health: /healthz
+    environment:
+      DB_HOST: db
+      DB_PASSWORD: purple-lab-postgres
+      PURPLE_FIXTURE_AUTH_MATERIAL: purple-lab-phase4-auth-material
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    image: postgres:16-alpine
+    expose: ["5432"]
+    environment:
+      POSTGRES_DB: purple_lab
+      POSTGRES_USER: purple_lab
+      POSTGRES_PASSWORD: purple-lab-postgres
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "purple_lab", "-d", "purple_lab"]
+      interval: 2s
+      timeout: 2s
+      retries: 20
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+volumes:
+  pgdata:

@@ -1,0 +1,31 @@
+{
+  "bounds_utf8_bytes": {
+    "body": 8192,
+    "method": 32,
+    "target": 2048
+  },
+  "contract_version": 1,
+  "feature_fields": [
+    "method",
+    "target",
+    "body"
+  ],
+  "files": {
+    "sqli.joblib": "d2d50cc13c962c4fffb3a6e1b65f099358aaab9276598944bc6a2017b6582738",
+    "tfidf.joblib": "bd9ec5824b779b263e4b6ac17891ef64e9b43a86063abc1c04a8fffe145180cd",
+    "xss.joblib": "ed2894eaa1328321387a4521ff144d223e3719e69c75b3f191cada884fb00271"
+  },
+  "model_version": "v1-82fd638cc005d288",
+  "organization": "separate",
+  "runtime_versions": {
+    "joblib": "1.5.3",
+    "numpy": "2.4.2",
+    "scikit-learn": "1.8.0",
+    "scipy": "1.17.1",
+    "threadpoolctl": "3.6.0"
+  },
+  "thresholds": {
+    "sqli": 0.17758703549679752,
+    "xss": 0.27485847921433154
+  }
+}

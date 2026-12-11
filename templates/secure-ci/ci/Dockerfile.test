@@ -1,0 +1,4 @@
+ARG APP_IMAGE
+FROM ${APP_IMAGE}
+COPY django_defensive_test.py /ci/django_defensive_test.py
+ENTRYPOINT ["python", "-B", "/ci/django_defensive_test.py"]

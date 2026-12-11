@@ -1,0 +1,83 @@
+{
+  "bounds_utf8_bytes": {
+    "body": 8192,
+    "method": 32,
+    "target": 2048
+  },
+  "configuration": {
+    "C": 1.0,
+    "class_weight": null,
+    "max_iter": 1000,
+    "seed": 1729,
+    "shared_architecture": "classifier_chain",
+    "shared_chain_method": "predict_proba",
+    "shared_chain_order": [
+      "os_command_injection",
+      "path_traversal"
+    ],
+    "solver": "lbfgs",
+    "threshold_selection": "maximize F1 among thresholds meeting all pilot targets; ties prefer lower benign FPR then higher cutoff; otherwise maximize F1 with the same ties"
+  },
+  "contract_version": 2,
+  "families": [
+    "os_command_injection",
+    "path_traversal"
+  ],
+  "feature_fields": [
+    "method",
+    "target",
+    "body"
+  ],
+  "files": {
+    "os_command_injection.joblib": "57a57f505adbebf194c657efd5335699ff1897dab97f17792eca664bd2e17828",
+    "path_traversal.joblib": "e484ba546580af53187b025f92218fff138294a9cac61acb30b39fce7c7c9945",
+    "tfidf.joblib": "3d5d0223845fc07b0529c44938d4870c7456cbe7437ee17c087216d9f6672e65"
+  },
+  "model_family": "cmdi_lfi_extension",
+  "model_version": "cmdi-lfi-v2-b85d4c2e277d6ec3",
+  "organization": "separate",
+  "pilot_targets": {
+    "quality": {
+      "benign_fpr": 0.01,
+      "precision": 0.95,
+      "recall": 0.7
+    },
+    "runtime": {
+      "bundle_bytes": 52428800,
+      "p95_ms": 20
+    }
+  },
+  "preprocessing": {
+    "analyzer": "char",
+    "binary": false,
+    "dtype": "float64",
+    "input_bounds_utf8_bytes": {
+      "body": 8192,
+      "method": 32,
+      "target": 2048
+    },
+    "lowercase": true,
+    "max_df": 1.0,
+    "max_features": 50000,
+    "min_df": 1,
+    "ngram_range": [
+      3,
+      5
+    ],
+    "norm": "l2",
+    "smooth_idf": true,
+    "sublinear_tf": false,
+    "use_idf": true
+  },
+  "runtime_versions": {
+    "joblib": "1.5.3",
+    "numpy": "2.4.2",
+    "scikit-learn": "1.8.0",
+    "scipy": "1.17.1",
+    "threadpoolctl": "3.6.0"
+  },
+  "thresholds": {
+    "os_command_injection": 0.09768416422695433,
+    "path_traversal": 0.2867923014352786
+  }
+}

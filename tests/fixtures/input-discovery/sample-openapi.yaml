@@ -1,0 +1,83 @@
+openapi: 3.0.3
+info:
+  title: PurpleTeamWeb discovery fixture
+  version: 1.0.0
+paths:
+  /items/{item_id}:
+    get:
+      parameters:
+        - name: item_id
+          in: path
+          required: true
+          schema:
+            type: string
+  /search:
+    get:
+      parameters:
+        - name: q
+          in: query
+          schema:
+            type: string
+            example: DO_NOT_COPY_THIS_VALUE
+        - name: q
+          in: query
+          schema:
+            type: string
+        - name: tags
+          in: query
+          schema:
+            type: array
+            items:
+              type: string
+  /submit:
+    post:
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  $ref: '#/components/schemas/SearchText'
+                credentials:
+                  type: string
+                  writeOnly: true
+                  example: ALSO_DO_NOT_COPY
+                unresolved:
+                  $ref: '#/components/schemas/Missing'
+  /private:
+    post:
+      requestBody:
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                sku:
+                  type: string
+                email:
+                  type: string
+                  format: email
+                note:
+                  type: string
+                Authorization:
+                  type: string
+                session:
+                  type: string
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                attachment:
+                  type: string
+  /unscoped:
+    get:
+      parameters:
+        - name: secret
+          in: query
+          schema:
+            type: string
+components:
+  schemas:
+    SearchText:
+      type: string

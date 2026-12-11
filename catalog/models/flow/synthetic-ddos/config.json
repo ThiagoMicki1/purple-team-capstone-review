@@ -1,0 +1,437 @@
+{
+  "classifier": {
+    "C": 1.0,
+    "class_weight": "balanced",
+    "max_iter": 1000,
+    "random_state": 20261205,
+    "solver": "liblinear",
+    "type": "LogisticRegression"
+  },
+  "created_utc": "2026-12-05T05:49:11.107618+00:00",
+  "dataset_type": "synthetic",
+  "dependencies": {
+    "joblib": "1.5.3",
+    "numpy": "2.4.2",
+    "scikit-learn": "1.8.0",
+    "scipy": "1.17.1",
+    "threadpoolctl": "3.6.0"
+  },
+  "evidence_class": "controlled synthetic lab",
+  "false_alert_budget": 0.01,
+  "feature_names": [
+    "packets_per_second",
+    "bytes_per_second",
+    "flows_per_window",
+    "distinct_source_count_bucket",
+    "syn_fraction",
+    "udp_fraction",
+    "icmp_fraction",
+    "mean_flow_duration_ms",
+    "bytes_per_packet"
+  ],
+  "model_cutoff": 0.95946843334675,
+  "model_cutoff_selection": {
+    "budget": 0.01,
+    "cutoff": 0.95946843334675,
+    "selected_on": "validation only",
+    "validation_benign_windows": 900,
+    "validation_false_alerts": 0,
+    "validation_fpr": 0.0,
+    "validation_precision": 1.0,
+    "validation_recall": 1.0,
+    "validation_true_positives": 150
+  },
+  "model_version": "pt-ddos-flow-logreg-synthetic-v1",
+  "preprocessing": "StandardScaler fitted on train only",
+  "rate_rule": {
+    "cutoff": 922.165,
+    "cutoff_selection": {
+      "budget": 0.01,
+      "cutoff": 922.165,
+      "selected_on": "validation only",
+      "validation_benign_windows": 900,
+      "validation_false_alerts": 5,
+      "validation_fpr": 0.005555555555555556,
+      "validation_precision": 0.9166666666666666,
+      "validation_recall": 0.36666666666666664,
+      "validation_true_positives": 55
+    },
+    "expression": "packets_per_second >= cutoff",
+    "name": "fixed packets-per-second rule"
+  },
+  "training_converged": true,
+  "training_iterations": 8,
+  "validation_results": {
+    "model": {
+      "confusion": {
+        "fn": 0,
+        "fp": 0,
+        "tn": 900,
+        "tp": 150
+      },
+      "false_alerted_benign_groups": 0,
+      "false_alerts_per_benign_group": 0.0,
+      "false_alerts_per_benign_group_95_wilson_ci": [
+        0.0,
+        0.031019166418703486
+      ],
+      "false_alerts_per_benign_window": 0.0,
+      "false_alerts_per_benign_window_95_wilson_ci": [
+        4.336808689942018e-19,
+        0.004250146730054126
+      ],
+      "per_scenario": {
+        "distributed_syn": {
+          "episode_recall": 1.0,
+          "episode_recall_95_wilson_ci": [
+            0.7224672001371107,
+            0.9999999999999999
+          ],
+          "groups_detected": 10,
+          "positive_groups": 10,
+          "positive_windows": 50,
+          "time_to_first_alert_seconds": {
+            "detected_episodes": 10,
+            "median": 10.0,
+            "missed_episodes": 0,
+            "p95": 10.0
+          },
+          "window_recall": 1.0,
+          "window_recall_95_wilson_ci": [
+            0.9286524008666414,
+            1.0
+          ]
+        },
+        "distributed_udp": {
+          "episode_recall": 1.0,
+          "episode_recall_95_wilson_ci": [
+            0.7224672001371107,
+            0.9999999999999999
+          ],
+          "groups_detected": 10,
+          "positive_groups": 10,
+          "positive_windows": 50,
+          "time_to_first_alert_seconds": {
+            "detected_episodes": 10,
+            "median": 10.0,
+            "missed_episodes": 0,
+            "p95": 10.0
+          },
+          "window_recall": 1.0,
+          "window_recall_95_wilson_ci": [
+            0.9286524008666414,
+            1.0
+          ]
+        },
+        "flash_crowd": {
+          "benign_groups": 40,
+          "benign_windows": 280,
+          "false_alert_rate_per_benign_group": 0.0,
+          "false_alert_rate_per_benign_group_95_wilson_ci": [
+            0.0,
+            0.08762160119728664
+          ],
+          "false_alert_rate_per_benign_window": 0.0,
+          "false_alert_rate_per_benign_window_95_wilson_ci": [
+            8.673617379884035e-19,
+            0.013533818620629409
+          ],
+          "false_alerts": 0,
+          "groups_alerted": 0
+        },
+        "low_rate_multivector": {
+          "episode_recall": 1.0,
+          "episode_recall_95_wilson_ci": [
+            0.7224672001371107,
+            0.9999999999999999
+          ],
+          "groups_detected": 10,
+          "positive_groups": 10,
+          "positive_windows": 50,
+          "time_to_first_alert_seconds": {
+            "detected_episodes": 10,
+            "median": 10.0,
+            "missed_episodes": 0,
+            "p95": 10.0
+          },
+          "window_recall": 1.0,
+          "window_recall_95_wilson_ci": [
+            0.9286524008666414,
+            1.0
+          ]
+        },
+        "maintenance_surge": {
+          "benign_groups": 40,
+          "benign_windows": 280,
+          "false_alert_rate_per_benign_group": 0.0,
+          "false_alert_rate_per_benign_group_95_wilson_ci": [
+            0.0,
+            0.08762160119728664
+          ],
+          "false_alert_rate_per_benign_window": 0.0,
+          "false_alert_rate_per_benign_window_95_wilson_ci": [
+            8.673617379884035e-19,
+            0.013533818620629409
+          ],
+          "false_alerts": 0,
+          "groups_alerted": 0
+        },
+        "ordinary": {
+          "benign_groups": 40,
+          "benign_windows": 280,
+          "false_alert_rate_per_benign_group": 0.0,
+          "false_alert_rate_per_benign_group_95_wilson_ci": [
+            0.0,
+            0.08762160119728664
+          ],
+          "false_alert_rate_per_benign_window": 0.0,
+          "false_alert_rate_per_benign_window_95_wilson_ci": [
+            8.673617379884035e-19,
+            0.013533818620629409
+          ],
+          "false_alerts": 0,
+          "groups_alerted": 0
+        }
+      },
+      "positive_episode_recall": 1.0,
+      "positive_episode_recall_95_wilson_ci": [
+        0.8864866068260312,
+        0.9999999999999999
+      ],
+      "positive_episodes_with_pre_onset_false_alert": 0,
+      "precision": 1.0,
+      "precision_95_wilson_ci": [
+        0.9750297556319235,
+        1.0
+      ],
+      "support": {
+        "benign_episode_groups": 120,
+        "benign_windows": 900,
+        "positive_episode_groups": 30,
+        "positive_windows": 150,
+        "windows": 1050
+      },
+      "time_to_first_alert_seconds": {
+        "detected_episodes": 30,
+        "median": 10.0,
+        "missed_episodes": 0,
+        "p95": 10.0
+      },
+      "uncertainty": {
+        "benign_window_fpr_95_ci": [
+          0.0,
+          0.0
+        ],
+        "method": "episode-group bootstrap",
+        "precision_95_ci": [
+          1.0,
+          1.0
+        ],
+        "replicates": 2000,
+        "window_recall_95_ci": [
+          1.0,
+          1.0
+        ]
+      },
+      "window_recall": 1.0,
+      "window_recall_95_wilson_ci": [
+        0.9750297556319235,
+        1.0
+      ]
+    },
+    "paired_disagreements": {
+      "both_alert": 55,
+      "model_only": 95,
+      "neither": 895,
+      "rule_only": 5
+    },
+    "rate_rule": {
+      "confusion": {
+        "fn": 95,
+        "fp": 5,
+        "tn": 895,
+        "tp": 55
+      },
+      "false_alerted_benign_groups": 4,
+      "false_alerts_per_benign_group": 0.03333333333333333,
+      "false_alerts_per_benign_group_95_wilson_ci": [
+        0.0130375510983506,
+        0.082580337559106
+      ],
+      "false_alerts_per_benign_window": 0.005555555555555556,
+      "false_alerts_per_benign_window_95_wilson_ci": [
+        0.002375266423857666,
+        0.012938767564751416
+      ],
+      "per_scenario": {
+        "distributed_syn": {
+          "episode_recall": 0.2,
+          "episode_recall_95_wilson_ci": [
+            0.05668215145437519,
+            0.5098375284633583
+          ],
+          "groups_detected": 2,
+          "positive_groups": 10,
+          "positive_windows": 50,
+          "time_to_first_alert_seconds": {
+            "detected_episodes": 2,
+            "median": 10.0,
+            "missed_episodes": 8,
+            "p95": 10.0
+          },
+          "window_recall": 0.1,
+          "window_recall_95_wilson_ci": [
+            0.04347576493189041,
+            0.21360231437479654
+          ]
+        },
+        "distributed_udp": {
+          "episode_recall": 1.0,
+          "episode_recall_95_wilson_ci": [
+            0.7224672001371107,
+            0.9999999999999999
+          ],
+          "groups_detected": 10,
+          "positive_groups": 10,
+          "positive_windows": 50,
+          "time_to_first_alert_seconds": {
+            "detected_episodes": 10,
+            "median": 10.0,
+            "missed_episodes": 0,
+            "p95": 10.0
+          },
+          "window_recall": 1.0,
+          "window_recall_95_wilson_ci": [
+            0.9286524008666414,
+            1.0
+          ]
+        },
+        "flash_crowd": {
+          "benign_groups": 40,
+          "benign_windows": 280,
+          "false_alert_rate_per_benign_group": 0.1,
+          "false_alert_rate_per_benign_group_95_wilson_ci": [
+            0.03957952868260638,
+            0.23051775227522298
+          ],
+          "false_alert_rate_per_benign_window": 0.017857142857142856,
+          "false_alert_rate_per_benign_window_95_wilson_ci": [
+            0.007651017654096145,
+            0.0411137360157965
+          ],
+          "false_alerts": 5,
+          "groups_alerted": 4
+        },
+        "low_rate_multivector": {
+          "episode_recall": 0.0,
+          "episode_recall_95_wilson_ci": [
+            0.0,
+            0.2775327998628892
+          ],
+          "groups_detected": 0,
+          "positive_groups": 10,
+          "positive_windows": 50,
+          "time_to_first_alert_seconds": {
+            "detected_episodes": 0,
+            "median": null,
+            "missed_episodes": 10,
+            "p95": null
+          },
+          "window_recall": 0.0,
+          "window_recall_95_wilson_ci": [
+            6.938893903907228e-18,
+            0.07134759913335872
+          ]
+        },
+        "maintenance_surge": {
+          "benign_groups": 40,
+          "benign_windows": 280,
+          "false_alert_rate_per_benign_group": 0.0,
+          "false_alert_rate_per_benign_group_95_wilson_ci": [
+            0.0,
+            0.08762160119728664
+          ],
+          "false_alert_rate_per_benign_window": 0.0,
+          "false_alert_rate_per_benign_window_95_wilson_ci": [
+            8.673617379884035e-19,
+            0.013533818620629409
+          ],
+          "false_alerts": 0,
+          "groups_alerted": 0
+        },
+        "ordinary": {
+          "benign_groups": 40,
+          "benign_windows": 280,
+          "false_alert_rate_per_benign_group": 0.0,
+          "false_alert_rate_per_benign_group_95_wilson_ci": [
+            0.0,
+            0.08762160119728664
+          ],
+          "false_alert_rate_per_benign_window": 0.0,
+          "false_alert_rate_per_benign_window_95_wilson_ci": [
+            8.673617379884035e-19,
+            0.013533818620629409
+          ],
+          "false_alerts": 0,
+          "groups_alerted": 0
+        }
+      },
+      "positive_episode_recall": 0.4,
+      "positive_episode_recall_95_wilson_ci": [
+        0.24590628116801852,
+        0.5767963974667752
+      ],
+      "positive_episodes_with_pre_onset_false_alert": 0,
+      "precision": 0.9166666666666666,
+      "precision_95_wilson_ci": [
+        0.8193105798166558,
+        0.9638795433982692
+      ],
+      "support": {
+        "benign_episode_groups": 120,
+        "benign_windows": 900,
+        "positive_episode_groups": 30,
+        "positive_windows": 150,
+        "windows": 1050
+      },
+      "time_to_first_alert_seconds": {
+        "detected_episodes": 12,
+        "median": 10.0,
+        "missed_episodes": 18,
+        "p95": 10.0
+      },
+      "uncertainty": {
+        "benign_window_fpr_95_ci": [
+          0.0010869565217391304,
+          0.011495913892764591
+        ],
+        "method": "episode-group bootstrap",
+        "precision_95_ci": [
+          0.8,
+          0.9868421052631579
+        ],
+        "replicates": 2000,
+        "window_recall_95_ci": [
+          0.20829741379310346,
+          0.5436363636363634
+        ]
+      },
+      "window_recall": 0.36666666666666664,
+      "window_recall_95_wilson_ci": [
+        0.2937744456533283,
+        0.44621761951149214
+      ]
+    }
+  },
+  "warm_latency": {
+    "measured_calls": 3000,
+    "model_p50_ms": 0.1476,
+    "model_p95_ms": 0.17481499999999994,
+    "rate_rule_p50_ms": 0.0092,
+    "rate_rule_p95_ms": 0.0125,
+    "scope": "warm in-process score call; excludes window acquisition",
+    "target_p95_ms": 20.0,
+    "warmup_calls": 300
+  },
+  "window_seconds": 10
+}

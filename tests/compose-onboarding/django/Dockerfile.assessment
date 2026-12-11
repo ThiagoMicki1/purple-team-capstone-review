@@ -1,0 +1,4 @@
+FROM purple-onboarding-django:local
+WORKDIR /app
+COPY app.py ./
+CMD ["python", "app.py"]

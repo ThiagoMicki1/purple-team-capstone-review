@@ -1,0 +1,1 @@
+{"schema_version":1,"profiles":[{"id":"form_search_sqli","method":"POST","route":"/lookup","field":"q","input_type":"form","detector":"sqli","max_bytes":2048}]}

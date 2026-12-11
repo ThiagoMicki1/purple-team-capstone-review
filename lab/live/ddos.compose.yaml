@@ -1,0 +1,36 @@
+services:
+  proxy:
+    volumes:
+      - flow-readings:/flow:ro
+  flow:
+    image: ${PURPLE_TEAM_FLOW_IMAGE:?set the reviewed image built from Dockerfile.flow}
+    platform: linux/amd64
+    pull_policy: never
+    entrypoint: ["python", "-B", "/app/lab/protection/live_flow.py"]
+    ports:
+      - "127.0.0.1:${PURPLE_DDOS_PORT:-9001}:9000"
+    volumes:
+      - type: bind
+        source: ${PURPLE_LIVE_STATE_DIR:?set the absolute approved state directory}
+        target: /control
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${PURPLE_DDOS_KEY_FILE:?set the absolute path to the approved telemetry key}
+        target: /run/purple/telemetry.key
+        read_only: true
+        bind:
+          create_host_path: false
+      - flow-readings:/state
+    networks: [telemetry]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:9000/ready', timeout=1).close()"]
+      interval: 2s
+      timeout: 2s
+      retries: 10
+    restart: unless-stopped
+networks:
+  telemetry: {}
+volumes:
+  flow-readings: {}
