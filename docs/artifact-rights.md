@@ -24,4 +24,6 @@ The project code and documentation use the MIT License. Keep the source credit w
 
 The [model catalog](../catalog/catalog.json) records hashes for the runtime settings too. The offline verification checks these published files. [Verification command](../README.md#start-on-your-own-app)
 
+The [dataset register](datasets.md) lists the other sources and generated cohorts used or reviewed during the capstone, including data that did not qualify for a released model.
+
 The Superviz26 SQL injection model and its router stayed out of the published catalog because the evaluation missed its false-alert target and the team could not confirm rights to the additional training data. Baseline, login-abuse, and port-scan models stayed out because their evaluations did not qualify them for an operating mode.

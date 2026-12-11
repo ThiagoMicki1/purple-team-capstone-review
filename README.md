@@ -52,7 +52,7 @@ $reports = Join-Path $env:TEMP ("PurpleTeamLab-" + [guid]::NewGuid().ToString("N
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/verify_lab.ps1 -EvidenceDirectory $reports
 ```
 
-The reference lab uses ordinary Juice Shop traffic and controlled defensive fixtures. The paper's published-data and synthetic metrics describe their respective test sets. Each app still needs its own pilot. [Model sources and licenses](docs/artifact-rights.md)
+The reference lab uses ordinary Juice Shop traffic and controlled defensive fixtures. The paper's published-data and synthetic metrics describe their respective test sets. Each app still needs its own pilot. [Dataset sources and study roles](docs/datasets.md) · [Model files and licenses](docs/artifact-rights.md)
 
 ## How this checkout maps to the draft
 
