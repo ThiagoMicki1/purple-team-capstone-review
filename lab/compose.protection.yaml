@@ -1,0 +1,31 @@
+services:
+  proxy:
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1/"]
+      interval: 2s
+      timeout: 2s
+      retries: 20
+  demo:
+    platform: linux/amd64
+    build:
+      context: ..
+      dockerfile: lab/Detector.Dockerfile
+    depends_on:
+      proxy:
+        condition: service_healthy
+    working_dir: /demo
+    environment:
+      PYTHONPATH: /checks:/runtime
+    entrypoint: ["python", "-B", "/demo/demo.py"]
+    command: ["exercise"]
+    volumes:
+      - ./protection:/demo:ro
+      - ./checks:/checks:ro
+      - ../scripts/offline_detector.py:/runtime/offline_detector.py:ro
+      - ../models/shared:/bundle:ro
+      - ../models/manifest.json:/frozen.json:ro
+      - protection-state:/state
+    networks: [edge]
+volumes:
+  protection-state:

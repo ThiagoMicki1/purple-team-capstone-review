@@ -1,0 +1,4 @@
+models/** -text
+requirements-detector.txt text eol=lf
+scripts/offline_detector.py text eol=lf
+scripts/train_detectors.py text eol=lf
