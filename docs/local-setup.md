@@ -12,7 +12,7 @@ docker build --platform linux/amd64 -t purpleteamweb-http:local "$kit"
 export PURPLE_TEAM_LOCAL_HTTP_IMAGE_ID="$(docker image inspect --format '{{.Id}}' purpleteamweb-http:local)"
 ```
 
-Clone the kit in a separate folder from your app. Keep using the same shell so `PURPLE_TEAM_LOCAL_HTTP_IMAGE_ID` points to the image you will plan with, install, and verify. Cloning this review repository requires GitHub access. The build uses the checked-out source and public dependencies.
+Clone the kit in a separate folder from your app. Keep using the same shell so `PURPLE_TEAM_LOCAL_HTTP_IMAGE_ID` points to the image you will plan with, install, and verify. The review repository is public. The build uses the checked-out source and public dependencies.
 
 ## Inspect and plan for your own app
 

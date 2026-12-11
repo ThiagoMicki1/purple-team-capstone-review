@@ -1,6 +1,6 @@
 # PurpleTeamWeb · Capstone review
 
-PurpleTeamWeb helps app owners review a security finding, verify a fix, and decide when to remove temporary protection. This private checkout includes the installable toolkit for an owner's Docker Compose app and a pinned Juice Shop reference lab for reviewing the original experiments.
+PurpleTeamWeb helps app owners review a security finding, verify a fix, and decide when to remove temporary protection. This review checkout includes the installable toolkit for an owner's Docker Compose app and a pinned Juice Shop reference lab for reviewing the original experiments.
 
 ## Start on your own app
 
