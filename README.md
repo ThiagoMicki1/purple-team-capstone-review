@@ -7,8 +7,8 @@ PurpleTeamWeb helps app owners review a security finding, verify a fix, and deci
 From this checkout, use Git, Python 3.12, Docker Compose v2, and Docker Engine 28 or later with Linux containers. The supplied detector images build for Linux x86-64. Keep your app in a separate checkout.
 
 ```bash
-git clone https://github.com/ThiagoMicki1/purple-team-capstone-review.git
-cd purple-team-capstone-review
+git clone https://github.com/ThiagoMicki1/purple-team-capstone-final.git
+cd purple-team-capstone-final
 kit="$PWD"
 python -m pip install -r requirements-detector.txt -r requirements-ci.txt
 python -B scripts/verify_catalog.py --self-check
@@ -56,4 +56,4 @@ The reference lab uses ordinary Juice Shop traffic and controlled defensive fixt
 
 ## How this checkout maps to the draft
 
-The install, finding, approval, staging, retest, and monitoring steps above are the runnable workflow. This checkout builds its detector images from source, like the public release. The draft also describes a private registry distribution and digest-lock milestone. That registry publication is separate from this source-based installation. The draft predates the bundled Linux flow collector. Generated approvals, scan records, and retest results belong outside this repository.
+This checkout builds the detector images from source and includes the Linux flow collector for live DDoS monitoring. To review the original experiments, start with the reference lab above and the [dataset register](docs/datasets.md). Keep approvals, scan records, and retest results from your own runs outside the repository.

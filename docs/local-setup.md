@@ -5,8 +5,8 @@ You'll need Git, Python 3.12, Docker Compose v2, and Docker Engine 28 or later r
 ## Get the installer and runtime
 
 ```bash
-git clone https://github.com/ThiagoMicki1/purple-team-capstone-review.git
-kit="$PWD/purple-team-capstone-review"
+git clone https://github.com/ThiagoMicki1/purple-team-capstone-final.git
+kit="$PWD/purple-team-capstone-final"
 python -m pip install -r "$kit/requirements-ci.txt"
 docker build --platform linux/amd64 -t purpleteamweb-http:local "$kit"
 export PURPLE_TEAM_LOCAL_HTTP_IMAGE_ID="$(docker image inspect --format '{{.Id}}' purpleteamweb-http:local)"
